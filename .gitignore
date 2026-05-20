@@ -1,0 +1,26 @@
+# Sistema operativo
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editores
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Archivos temporales
+*.log
+*.tmp
+*.bak
+
+# Node modules (si decides agregar npm en el futuro)
+node_modules/
+package-lock.json
+
+# Archivos de entorno
+.env
+.env.local
+
+# Made with Bob
