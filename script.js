@@ -19,7 +19,7 @@ try { guardado = localStorage.getItem('idioma'); } catch (e) { /* sin almacenami
 if (guardado === 'es') idioma('es'); // solo si había elegido español
 
 // Tiempo que se ve cada dibujo antes de cambiar solo, en milisegundos
-const TIEMPO = { antes: 2800, depois: 3800 };
+const TIEMPO = { antes: 1500, depois: 2000 };
 const sinMovimiento = matchMedia('(prefers-reduced-motion: reduce)').matches; // respeta a quien pidió menos movimiento
 
 // Muestra "antes" o "depois" en un caso y marca su botón
