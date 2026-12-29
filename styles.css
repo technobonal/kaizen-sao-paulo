@@ -32,7 +32,7 @@ h1 span{display:block;color:var(--cyan);text-shadow:0 0 44px #14c8f28c}
 /* Casos */
 #casos{padding-top:110px;padding-bottom:96px}
 .cases{display:grid;gap:72px;margin-top:60px}
-.case{display:grid;grid-template-columns:1.45fr 1fr;gap:44px;align-items:start}
+.case{display:grid;grid-template-columns:1.45fr 1fr;gap:44px;align-items:center}
 .case-view{position:relative;border-radius:18px;overflow:hidden;background:#f7f8f9;border:1px solid var(--line);aspect-ratio:6/5}
 .case-view img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .35s}
 [data-state=depois] .is-antes,[data-state=antes] .is-depois{opacity:0}
@@ -44,9 +44,6 @@ h1 span{display:block;color:var(--cyan);text-shadow:0 0 44px #14c8f28c}
 .case h3{font-size:clamp(25px,2.6vw,34px);font-weight:800;letter-spacing:-.015em;margin:6px 0 20px}
 dl{display:grid;gap:14px}dt{font-weight:700}dd{margin:0;color:var(--soft)}
 .win{margin-top:20px;padding-top:16px;border-top:2px solid var(--cyan);font-weight:700;font-size:20px}
-.photo{position:relative;margin-top:22px;width:min(100%,260px);aspect-ratio:3/2;border-radius:10px;overflow:hidden;background:var(--mist)}
-.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .35s}
-.photo figcaption{position:absolute;right:0;bottom:0;background:#060c13d9;color:#fff;font-size:14px;padding:3px 10px;border-top-left-radius:8px}
 .note{margin-top:44px;font-size:16px;color:var(--soft)}
 /* Resultados */
 .results{background:var(--night2);color:#fff;padding:92px 0}

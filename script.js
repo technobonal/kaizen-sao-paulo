@@ -18,7 +18,7 @@ let guardado = null;
 try { guardado = localStorage.getItem('idioma'); } catch (e) { /* sin almacenamiento */ }
 if (guardado === 'es') idioma('es'); // solo si había elegido español
 
-// Muestra el dibujo y la foto de antes o de después en cada caso
+// Muestra el dibujo de antes o de después en cada caso
 for (const caso of document.querySelectorAll('.case')) { // recorre los casos
   for (const b of caso.querySelectorAll('[data-to]')) { // sus dos botones
     b.addEventListener('click', () => {
