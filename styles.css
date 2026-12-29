@@ -1,5 +1,5 @@
 /* Kaizen São Paulo: portada oscura cinematográfica + casos sobre fondo claro */
-:root{--night:#060c13;--night2:#0c1722;--cyan:#14c8f2;--deep:#00708c;--ink:#14202b;--soft:#51606d;--line:#d9e0e5;--paper:#fff;--mist:#f3f6f8;--red:#c93429;--green:#0c7a3d}
+:root{--night:#060c13;--night2:#0c1722;--cyan:#14c8f2;--deep:#00708c;--ink:#14202b;--soft:#51606d;--line:#d9e0e5;--paper:#fff;--mist:#f3f6f8;--red:#c93429;--green:#11873f}
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth;scroll-padding-top:24px}
 body{font-family:Archivo,"Helvetica Neue",Arial,sans-serif;font-size:18px;line-height:1.55;color:var(--ink);background:var(--paper)}
@@ -38,13 +38,14 @@ h1 span{display:block;color:var(--cyan);text-shadow:0 0 44px #14c8f28c}
 [data-state=depois] .is-antes,[data-state=antes] .is-depois{opacity:0}
 .switch{position:absolute;left:16px;top:16px;display:flex;gap:6px;padding:5px;border-radius:99px;background:#fffffff0;box-shadow:0 4px 18px #14202b29}
 .switch button{font:inherit;font-size:16px;font-weight:700;border:0;background:none;color:var(--soft);padding:9px 20px;border-radius:99px;cursor:pointer}
-.switch [data-to=antes]{background:#fbe9e7;color:#a82a20}.switch [data-to=depois]{background:#e2f4e9;color:var(--green)}
+.switch button{border:2.5px solid}
+.switch [data-to=antes]{background:#fff;color:#b52d23;border-color:var(--red)}.switch [data-to=depois]{background:#fff;color:var(--green);border-color:#1fae5c}
 .switch [data-to=antes][aria-pressed=true]{background:var(--red);color:#fff}
-.switch [data-to=depois][aria-pressed=true]{background:var(--green);color:#fff}
+.switch [data-to=depois][aria-pressed=true]{background:var(--green);color:#fff;border-color:var(--green)}
 .tag{color:var(--deep);font-weight:700}
 .case h3{font-size:clamp(25px,2.6vw,34px);font-weight:800;letter-spacing:-.015em;margin:6px 0 20px}
 dl{display:grid;gap:14px}dt{font-weight:700}dd{margin:0;color:var(--soft)}
-.win{margin-top:20px;padding-top:16px;border-top:2px solid var(--cyan);font-weight:700;font-size:20px}
+.win{margin-top:20px;padding-top:16px;border-top:2px solid var(--green);font-weight:700;font-size:20px}
 .note{margin-top:44px;font-size:16px;color:var(--soft)}
 /* Resultados */
 .results{background:var(--night2);color:#fff;padding:92px 0}
