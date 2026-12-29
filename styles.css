@@ -29,15 +29,25 @@ h1 span{display:block;color:var(--cyan);text-shadow:0 0 44px #14c8f28c}
 .glow{background:var(--cyan);color:#04212b;box-shadow:0 0 34px #14c8f273,inset 0 1px 0 #ffffff8c}.glow:hover{background:#5fdcf8}
 .glass{color:#fff;border:1px solid #ffffff47;background:linear-gradient(#ffffff38,#ffffff12 45%,#ffffff0a);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}.glass:hover{border-color:#fff}
 .tags{margin-top:40px;color:#c9d8e2;font-weight:600}.tags i{color:var(--cyan);font-style:normal;margin:0 8px}
-/* Fondo cinético: manchas cian difusas que flotan despacio sobre el blanco */
-.aura{position:fixed;inset:0;z-index:-1;overflow:hidden;background:#fff;pointer-events:none}
+/* Fondo cinético: plano técnico (cuadrícula de ingeniería) con luz cian en movimiento */
+.aura{position:fixed;inset:0;z-index:-1;overflow:hidden;background:#eefaff;pointer-events:none}
 .aura i{position:absolute;width:85vmax;height:85vmax;border-radius:50%;will-change:transform}
-.aura i:nth-child(1){left:-32vmax;top:-30vmax;background:radial-gradient(closest-side,#14c8f266,#14c8f226 50%,transparent);animation:flota1 13s ease-in-out infinite alternate}
-.aura i:nth-child(2){right:-34vmax;top:2vmax;background:radial-gradient(closest-side,#5fdcf873,#5fdcf826 52%,transparent);animation:flota2 17s ease-in-out infinite alternate}
-.aura i:nth-child(3){left:8vmax;bottom:-52vmax;background:radial-gradient(closest-side,#14c8f252,#14c8f21c 50%,transparent);animation:flota3 15s ease-in-out infinite alternate}
+.aura i:nth-child(1){left:-32vmax;top:-30vmax;background:radial-gradient(closest-side,#14c8f2b8,#14c8f252 50%,transparent);animation:flota1 13s ease-in-out infinite alternate}
+.aura i:nth-child(2){right:-34vmax;top:2vmax;background:radial-gradient(closest-side,#2bd0f5b0,#2bd0f54d 52%,transparent);animation:flota2 17s ease-in-out infinite alternate}
+.aura i:nth-child(3){left:8vmax;bottom:-52vmax;background:radial-gradient(closest-side,#14c8f29e,#14c8f242 50%,transparent);animation:flota3 15s ease-in-out infinite alternate}
+/* Cuadrícula: líneas finas cada 32 px y gruesas cada 160 px; avanza un módulo y repite sin salto */
+.aura::after{content:"";position:absolute;inset:-160px;background:linear-gradient(#00708c4d 1.5px,transparent 1.5px) 0 0/160px 160px,linear-gradient(90deg,#00708c4d 1.5px,transparent 1.5px) 0 0/160px 160px,linear-gradient(#00708c21 1px,transparent 1px) 0 0/32px 32px,linear-gradient(90deg,#00708c21 1px,transparent 1px) 0 0/32px 32px;animation:plano 24s linear infinite;will-change:transform}
+@keyframes plano{to{transform:translate(160px,160px)}}
 @keyframes flota1{to{transform:translate(34vmax,20vmax) scale(1.15)}}
 @keyframes flota2{to{transform:translate(-30vmax,14vmax) scale(.85)}}
 @keyframes flota3{to{transform:translate(26vmax,-22vmax) scale(1.2)}}
+/* Tarjetas: superficie blanca para que el texto y los dibujos manden sobre el plano */
+.case,.services{background:#fff;border:1px solid #9fd3e2;border-radius:26px;box-shadow:0 24px 60px -24px #00566c66}
+.case{padding:28px 44px 28px 28px}
+.services{padding:8px 36px}
+.services li:last-child{border-bottom:0}
+#casos .intro,#servicos .intro,.note{color:#2b3a46}
+.note{width:fit-content;background:#fff;border-radius:14px;padding:12px 18px}
 /* Casos */
 #casos{padding-top:110px;padding-bottom:96px}
 .cases{display:grid;gap:300px;margin-top:60px}
@@ -55,7 +65,7 @@ h1 span{display:block;color:var(--cyan);text-shadow:0 0 44px #14c8f28c}
 .case h3{font-size:clamp(25px,2.6vw,34px);font-weight:800;letter-spacing:-.015em;margin:6px 0 20px}
 dl{display:grid;gap:14px}dt{font-weight:700}dd{margin:0;color:var(--soft)}
 .win{margin-top:20px;padding-top:16px;border-top:2px solid var(--green);font-weight:700;font-size:20px}
-.note{margin-top:44px;font-size:16px;color:var(--soft)}
+.note{margin-top:44px;font-size:16px}
 /* Resultados */
 .results{background:var(--night2);color:#fff;padding:92px 0}
 .results ul{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:48px}
@@ -63,7 +73,7 @@ dl{display:grid;gap:14px}dt{font-weight:700}dd{margin:0;color:var(--soft)}
 .results span{display:block;margin-top:10px;font-weight:600}.results small{font-size:16px;color:#a9bcc9}
 /* Servicios */
 #servicos{padding-top:104px;padding-bottom:104px}
-.services{margin-top:44px;border-top:1px solid #b9cdd6}
+.services{margin-top:44px}
 .services li{display:grid;grid-template-columns:1fr 1.5fr;gap:32px;padding:24px 0;border-bottom:1px solid #b9cdd6;align-items:baseline}
 .services h3{font-size:23px;font-weight:700}.services p{color:var(--soft);max-width:56ch}
 /* Contacto */
@@ -72,7 +82,7 @@ dl{display:grid;gap:14px}dt{font-weight:700}dd{margin:0;color:var(--soft)}
 @media(max-width:860px){
   .hero::before{inset:34% 0 0 0;opacity:.5;-webkit-mask:linear-gradient(transparent,#000 40%,#000 75%,transparent);mask:linear-gradient(transparent,#000 40%,#000 75%,transparent)}
   .links{display:none}.hero-in{margin:0;padding-top:40px}.hero{min-height:840px}.tags{margin-top:34px;line-height:1.9;font-size:16px}
-  .case,.results ul,.services li{grid-template-columns:1fr}.case{gap:22px}.services li{gap:6px}
+  .case,.results ul,.services li{grid-template-columns:1fr}.case{gap:22px;padding:14px 14px 26px}.case-text{padding:0 8px}.services{padding:4px 20px}.services li{gap:6px}
   #casos,#servicos{padding-top:76px;padding-bottom:76px}.cases{gap:180px}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,.aura::after{transition:none!important;animation:none!important}}
