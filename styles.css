@@ -1,5 +1,5 @@
 /* Kaizen São Paulo: portada oscura cinematográfica + casos sobre fondo claro */
-:root{--night:#060c13;--night2:#0c1722;--cyan:#14c8f2;--deep:#00708c;--ink:#14202b;--soft:#51606d;--line:#d9e0e5;--paper:#fff;--mist:#f3f6f8;--red:#c93429;--green:#11873f}
+:root{--night:#060c13;--night2:#0c1722;--cyan:#14c8f2;--deep:#00708c;--ink:#14202b;--soft:#44525e;--line:#d9e0e5;--paper:#fff;--mist:#f3f6f8;--red:#c93429;--green:#11873f}
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth;scroll-padding-top:24px}
 body{font-family:Archivo,"Helvetica Neue",Arial,sans-serif;font-size:18px;line-height:1.55;color:var(--ink);background:var(--paper)}
@@ -29,6 +29,15 @@ h1 span{display:block;color:var(--cyan);text-shadow:0 0 44px #14c8f28c}
 .glow{background:var(--cyan);color:#04212b;box-shadow:0 0 34px #14c8f273,inset 0 1px 0 #ffffff8c}.glow:hover{background:#5fdcf8}
 .glass{color:#fff;border:1px solid #ffffff47;background:linear-gradient(#ffffff38,#ffffff12 45%,#ffffff0a);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}.glass:hover{border-color:#fff}
 .tags{margin-top:40px;color:#c9d8e2;font-weight:600}.tags i{color:var(--cyan);font-style:normal;margin:0 8px}
+/* Fondo cinético: manchas cian difusas que flotan despacio sobre el blanco */
+.aura{position:fixed;inset:0;z-index:-1;overflow:hidden;background:#fff;pointer-events:none}
+.aura i{position:absolute;width:85vmax;height:85vmax;border-radius:50%;will-change:transform}
+.aura i:nth-child(1){left:-32vmax;top:-30vmax;background:radial-gradient(closest-side,#14c8f266,#14c8f226 50%,transparent);animation:flota1 13s ease-in-out infinite alternate}
+.aura i:nth-child(2){right:-34vmax;top:2vmax;background:radial-gradient(closest-side,#5fdcf873,#5fdcf826 52%,transparent);animation:flota2 17s ease-in-out infinite alternate}
+.aura i:nth-child(3){left:8vmax;bottom:-52vmax;background:radial-gradient(closest-side,#14c8f252,#14c8f21c 50%,transparent);animation:flota3 15s ease-in-out infinite alternate}
+@keyframes flota1{to{transform:translate(34vmax,20vmax) scale(1.15)}}
+@keyframes flota2{to{transform:translate(-30vmax,14vmax) scale(.85)}}
+@keyframes flota3{to{transform:translate(26vmax,-22vmax) scale(1.2)}}
 /* Casos */
 #casos{padding-top:110px;padding-bottom:96px}
 .cases{display:grid;gap:300px;margin-top:60px}
@@ -54,8 +63,8 @@ dl{display:grid;gap:14px}dt{font-weight:700}dd{margin:0;color:var(--soft)}
 .results span{display:block;margin-top:10px;font-weight:600}.results small{font-size:16px;color:#a9bcc9}
 /* Servicios */
 #servicos{padding-top:104px;padding-bottom:104px}
-.services{margin-top:44px;border-top:1px solid var(--line)}
-.services li{display:grid;grid-template-columns:1fr 1.5fr;gap:32px;padding:24px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.services{margin-top:44px;border-top:1px solid #b9cdd6}
+.services li{display:grid;grid-template-columns:1fr 1.5fr;gap:32px;padding:24px 0;border-bottom:1px solid #b9cdd6;align-items:baseline}
 .services h3{font-size:23px;font-weight:700}.services p{color:var(--soft);max-width:56ch}
 /* Contacto */
 .contact{color:#fff;background:radial-gradient(50% 90% at 82% 0,#0b3d50 0,transparent 70%),var(--night);padding:104px 0 36px}
@@ -66,4 +75,4 @@ dl{display:grid;gap:14px}dt{font-weight:700}dd{margin:0;color:var(--soft)}
   .case,.results ul,.services li{grid-template-columns:1fr}.case{gap:22px}.services li{gap:6px}
   #casos,#servicos{padding-top:76px;padding-bottom:76px}.cases{gap:180px}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
