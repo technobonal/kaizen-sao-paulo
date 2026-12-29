@@ -18,12 +18,42 @@ let guardado = null;
 try { guardado = localStorage.getItem('idioma'); } catch (e) { /* sin almacenamiento */ }
 if (guardado === 'es') idioma('es'); // solo si había elegido español
 
-// Muestra el dibujo de antes o de después en cada caso
-for (const caso of document.querySelectorAll('.case')) { // recorre los casos
+// Tiempo que se ve cada dibujo antes de cambiar solo, en milisegundos
+const TIEMPO = { antes: 2800, depois: 3800 };
+const sinMovimiento = matchMedia('(prefers-reduced-motion: reduce)').matches; // respeta a quien pidió menos movimiento
+
+// Muestra "antes" o "depois" en un caso y marca su botón
+function mostrar(caso, estado) {
+  caso.dataset.state = estado;
+  for (const b of caso.querySelectorAll('[data-to]')) b.setAttribute('aria-pressed', b.dataset.to === estado); // marca el activo
+}
+
+// Programa el próximo cambio automático de un caso
+function programar(caso) {
+  clearTimeout(caso.reloj);
+  caso.reloj = setTimeout(() => {
+    mostrar(caso, caso.dataset.state === 'antes' ? 'depois' : 'antes');
+    programar(caso);
+  }, TIEMPO[caso.dataset.state]);
+}
+
+// Solo se mueve el caso que está en pantalla; al salir, vuelve a "antes"
+const vigia = new IntersectionObserver((entradas) => {
+  for (const e of entradas) { // revisa cada caso que entró o salió
+    const caso = e.target.closest('.case');
+    if (caso.dataset.manual) continue; // la persona ya eligió, no se toca
+    if (e.isIntersecting) programar(caso);
+    else { clearTimeout(caso.reloj); mostrar(caso, 'antes'); }
+  }
+}, { threshold: 0.6 });
+
+for (const caso of document.querySelectorAll('.case')) { // prepara los casos
   for (const b of caso.querySelectorAll('[data-to]')) { // sus dos botones
     b.addEventListener('click', () => {
-      caso.dataset.state = b.dataset.to;
-      for (const o of caso.querySelectorAll('[data-to]')) o.setAttribute('aria-pressed', o === b); // marca el activo
+      caso.dataset.manual = 'si'; // al tocar, el cambio automático se detiene
+      clearTimeout(caso.reloj);
+      mostrar(caso, b.dataset.to);
     });
   }
+  if (!sinMovimiento) vigia.observe(caso.querySelector('.case-view')); // arranca el cambio automático
 }
