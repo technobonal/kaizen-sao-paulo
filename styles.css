@@ -31,7 +31,7 @@ h1 span{display:block;color:var(--cyan);text-shadow:0 0 44px #14c8f28c}
 .tags{margin-top:40px;color:#c9d8e2;font-weight:600}.tags i{color:var(--cyan);font-style:normal;margin:0 8px}
 /* Casos */
 #casos{padding-top:110px;padding-bottom:96px}
-.cases{display:grid;gap:72px;margin-top:60px}
+.cases{display:grid;gap:200px;margin-top:60px}
 .case{display:grid;grid-template-columns:1.45fr 1fr;gap:44px;align-items:center}
 .case-view{position:relative;border-radius:18px;overflow:hidden;background:#f7f8f9;border:1px solid var(--line);aspect-ratio:6/5}
 .case-view img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .45s ease}
@@ -64,6 +64,6 @@ dl{display:grid;gap:14px}dt{font-weight:700}dd{margin:0;color:var(--soft)}
   .hero::before{inset:34% 0 0 0;opacity:.5;-webkit-mask:linear-gradient(transparent,#000 40%,#000 75%,transparent);mask:linear-gradient(transparent,#000 40%,#000 75%,transparent)}
   .links{display:none}.hero-in{margin:0;padding-top:40px}.hero{min-height:840px}.tags{margin-top:34px;line-height:1.9;font-size:16px}
   .case,.results ul,.services li{grid-template-columns:1fr}.case{gap:22px}.services li{gap:6px}
-  #casos,#servicos{padding-top:76px;padding-bottom:76px}.cases{gap:60px}
+  #casos,#servicos{padding-top:76px;padding-bottom:76px}.cases{gap:120px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
