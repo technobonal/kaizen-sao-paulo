@@ -7,6 +7,8 @@ for (const el of textos) el.dataset.pt = el.textContent; // recorre todos los te
 // Cambia el idioma de toda la página
 function idioma(lang) {
   for (const el of textos) el.textContent = el.dataset[lang]; // aplica cada traducción
+  const wa = document.querySelector('.wa'); // el mensaje de WhatsApp también cambia
+  wa.href = lang === 'pt' ? wa.dataset.hrefPt : wa.dataset.hrefEs;
   document.documentElement.lang = lang === 'pt' ? 'pt-BR' : 'es';
   for (const b of document.querySelectorAll('[data-lang]')) b.setAttribute('aria-pressed', b.dataset.lang === lang); // marca el botón activo
   try { localStorage.setItem('idioma', lang); } catch (e) { /* sin almacenamiento, no pasa nada */ }

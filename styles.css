@@ -86,3 +86,9 @@ dl{display:grid;gap:14px}dt{font-weight:700}dd{margin:0;color:var(--soft)}
   #casos,#servicos{padding-top:76px;padding-bottom:76px}.cases{gap:180px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,.aura::after{transition:none!important;animation:none!important}}
+/* WhatsApp: boton fijo abajo a la derecha; en celular queda solo el icono */
+.wa{position:fixed;right:max(20px,env(safe-area-inset-right));bottom:max(20px,env(safe-area-inset-bottom));z-index:20;display:flex;align-items:center;gap:10px;padding:14px 22px 14px 18px;border-radius:99px;background:#2bdc72;color:#04210f;font-weight:700;font-size:17px;line-height:1.2;text-decoration:none;box-shadow:0 10px 30px #00000059;transition:transform .2s ease}
+.wa:hover{transform:translateY(-3px)}
+.wa:focus-visible{outline:3px solid #fff;outline-offset:3px;box-shadow:0 0 0 6px #04210f}
+@media(max-width:700px){.contact{padding-bottom:104px}.wa{padding:15px}.wa span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
+@media(prefers-reduced-motion:reduce){.wa{transition:none}}
